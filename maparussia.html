@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mapa da Rússia</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    background: linear-gradient(135deg,#5a0000,#a80000,#ff1e1e);
+    overflow:auto;
+}
+
+/* NAVBAR */
+
+.sidebar{
+    width:240px;
+    height:100vh;
+    background: rgba(50,0,0,0.95);
+    backdrop-filter: blur(10px);
+    border-right: 1px solid rgba(255,255,255,0.1);
+    position:fixed;
+    left:0;
+    top:0;
+    padding:30px 20px;
+    box-shadow: 5px 0 20px rgba(0,0,0,0.4);
+}
+
+.sidebar h2{
+    color:white;
+    margin-bottom:35px;
+    text-align:center;
+    font-size:28px;
+}
+
+.sidebar ul{
+    list-style:none;
+}
+
+.sidebar ul li{
+    margin:18px 0;
+}
+
+.sidebar ul li a{
+    text-decoration:none;
+    color:white;
+    display:block;
+    padding:14px 18px;
+    border-radius:12px;
+    transition:0.3s;
+    font-size:18px;
+    background: rgba(255,255,255,0.05);
+}
+
+.sidebar ul li a:hover{
+    background: linear-gradient(90deg,#ff0000,#ff4747);
+    transform:translateX(8px);
+    box-shadow:0 0 15px rgba(255,0,0,0.5);
+}
+
+/* CONTEÚDO */
+
+.container{
+    margin-left:260px;
+    width:100%;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:40px;
+}
+
+.card{
+    width:100%;
+    max-width:1100px;
+    background: rgba(255,255,255,0.08);
+    border-radius:25px;
+    overflow:hidden;
+    display:flex;
+    box-shadow:0 20px 50px rgba(0,0,0,0.5);
+    border:1px solid rgba(255,255,255,0.08);
+}
+/* LADO ESQUERDO */
+
+.left{
+    width:35%;
+    background:#660000;
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    padding:30px;
+}
+
+.left h1{
+    color:white;
+    font-size:42px;
+    text-align:center;
+}
+
+/* LADO DIREITO */
+
+.right{
+    width:65%;
+    padding:40px;
+    background:transparent;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+.right h2{
+    color:white;
+    font-size:45px;
+    margin-bottom:30px;
+}
+
+.mapa{
+    background:none;
+    padding:0;
+    box-shadow:none;
+    border-radius:0;
+    overflow:visible;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    
+        /* espaço gigante à direita */
+    padding-left:2250px;
+}
+
+.mapa img{
+    display:block;
+    width:auto;
+    max-width:none;
+}
+
+/* MODAL */
+
+dialog{
+    border:none;
+    border-radius:20px;
+    padding:25px;
+    width:500px;
+    background: linear-gradient(180deg,#700000,#ff1f1f);
+    color:white;
+    box-shadow:0 0 40px rgba(0,0,0,0.5);
+    margin:auto;
+    text-align:center;
+}
+
+dialog::backdrop{
+    background: rgba(0,0,0,0.7);
+}
+
+dialog h2{
+    margin-bottom:20px;
+    text-align:center;
+    font-size:30px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    overflow:hidden;
+    border-radius:15px;
+}
+
+table th{
+    background:#4b0000;
+    color:white;
+    padding:12px;
+}
+
+table td{
+    padding:12px;
+    background:rgba(255,255,255,0.1);
+    color:white;
+}
+
+.fechar{
+    margin-top:20px;
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:30px;
+    background:#ffd000;
+    color:black;
+    font-weight:bold;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.fechar:hover{
+    transform:scale(1.03);
+}
+
+/* RESPONSIVO */
+
+@media(max-width:900px){
+
+    .sidebar{
+        width:100%;
+        height:auto;
+        position:relative;
+    }
+
+    .container{
+        margin-left:0;
+        padding:20px;
+    }
+
+    .card{
+        flex-direction:column;
+    }
+
+    .left,
+    .right{
+        width:100%;
+    }
+
+    .sidebar ul{
+        display:grid;
+        grid-template-columns:1fr 1fr;
+        gap:10px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<div class="sidebar">
+
+    <h2>🌎 Países</h2>
+
+    <ul>
+        <li><a href="mapabrasil.html">🇧🇷 Brasil</a></li>
+        <li><a href="mapacanada.html">🇨🇦 Canadá</a></li>
+        <li><a href="mapaeua.html">🇺🇸 EUA</a></li>
+        <li><a href="mapafrança.html">🇫🇷 França</a></li>
+        <li><a href="mapajapao.html">🇯🇵 Japão</a></li>
+        <li><a href="maparussia.html">🇷🇺 Rússia</a></li>
+    </ul>
+
+</div>
+
+<!-- CONTEÚDO -->
+
+<div class="container">
+
+    <div class="card">
+
+        <div class="left">
+            <h1>Mapa da Rússia</h1>
+        </div>
+
+        <div class="right">
+
+            <h2>Mapa Climático</h2>
+
+            <div class="mapa">
+
+                <img src="maparussia.svg" alt="Mapa da Rússia" usemap="#Russia">
+
+                <map name="Russia">
+
+                    <!-- Sakha -->
+                    <area shape="poly"
+                    coords="691,426,712,433,721,454,729,461,736,454,781,458,806,442,796,404,811,392,821,371,810,361,813,337,832,333,837,326,822,306,825,298,837,287,850,271,842,268,840,252,851,243,840,230,836,218,841,201,827,189,834,206,819,200,808,194,798,204,786,219,769,211,746,169,692,173,665,263,643,259,630,263,628,271,638,288,641,295,636,308,626,320,619,329,625,349,625,378,627,387,636,387,641,395,651,408,653,425,656,446,656,453,674,445,679,449,685,434"
+                    href="#"
+                    alt="Sakha"
+                    id="abrirModalsk">
+
+                    <!-- Krasnoyarsk -->
+                    <area shape="poly"
+                    coords="522,265,539,265,544,247,578,237,590,235,548,185,573,160,611,229,625,225,635,236,618,278,607,283,629,264,643,299,622,321,629,389,639,391,626,452,611,458,599,480,583,474,569,519,574,528,542,548,532,543,540,533,533,512,523,505,522,490,525,474,523,463,523,454,499,438,507,424,503,417,516,409,516,391,514,379,506,355,511,337,504,318,506,305,508,288,516,268"
+                    href="#"
+                    alt="Krasnoyarsk"
+                    id="abrirModalkr">
+
+                    <!-- Khabarovsk -->
+                    <area shape="poly"
+                    coords="815,337,814,364,819,375,798,398,792,405,800,444,817,443,810,463,828,470,841,455,832,475,831,508,840,505,848,509,857,508,869,505,877,523,881,552,871,559,878,584,873,595,883,588,880,576,908,569,911,539,913,488,899,454,876,429,855,437,838,436,846,395,848,368,864,347,848,325,824,334"
+                    href="#"
+                    alt="Khabarovsk"
+                    id="abrirModalkh">
+
+                    <!-- Irkutsk -->
+                    <area shape="poly"
+                    coords="636,392,650,408,655,444,674,447,692,423,715,435,718,451,703,460,711,466,696,472,660,478,659,525,631,555,600,531,589,532,565,518,574,503,586,493,583,473,598,473,599,480,606,464,611,454,624,463,627,444,622,431,630,419,630,392"
+                    href="#"
+                    alt="Irkutsk"
+                    id="abrirModalir">
+
+                </map>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- MODAIS -->
+
+<dialog id="minhaModalsk">
+
+    <h2>Sakha (Yakútia)</h2>
+
+    <table>
+        <tr>
+            <th>Informação</th>
+            <th>Descrição</th>
+        </tr>
+
+        <tr>
+            <td>Clima</td>
+            <td>Extremamente frio e subártico.</td>
+        </tr>
+
+        <tr>
+            <td>População</td>
+            <td>Aproximadamente 1 milhão de habitantes.</td>
+        </tr>
+
+        <tr>
+            <td>Altitude</td>
+            <td>Grandes planícies e regiões montanhosas.</td>
+        </tr>
+
+        <tr>
+            <td>Vegetação</td>
+            <td>Tundra e taiga.</td>
+        </tr>
+    </table>
+
+    <button class="fechar" id="fecharModalsk">Fechar</button>
+
+</dialog>
+
+<dialog id="minhaModalkr">
+
+    <h2>Krasnoyarsk</h2>
+
+    <table>
+        <tr>
+            <th>Informação</th>
+            <th>Descrição</th>
+        </tr>
+
+        <tr>
+            <td>Clima</td>
+            <td>Continental frio.</td>
+        </tr>
+
+        <tr>
+            <td>População</td>
+            <td>Cerca de 2,8 milhões de habitantes.</td>
+        </tr>
+
+        <tr>
+            <td>Altitude</td>
+            <td>Planaltos e cadeias montanhosas.</td>
+        </tr>
+
+        <tr>
+            <td>Vegetação</td>
+            <td>Florestas boreais densas.</td>
+        </tr>
+    </table>
+
+    <button class="fechar" id="fecharModalkr">Fechar</button>
+
+</dialog>
+
+<dialog id="minhaModalkh">
+
+    <h2>Khabarovsk</h2>
+
+    <table>
+        <tr>
+            <th>Informação</th>
+            <th>Descrição</th>
+        </tr>
+
+        <tr>
+            <td>Clima</td>
+            <td>Frio temperado com influência de monções.</td>
+        </tr>
+
+        <tr>
+            <td>População</td>
+            <td>Aproximadamente 1,3 milhão de habitantes.</td>
+        </tr>
+
+        <tr>
+            <td>Altitude</td>
+            <td>Áreas montanhosas e vales fluviais.</td>
+        </tr>
+
+        <tr>
+            <td>Vegetação</td>
+            <td>Florestas temperadas e taiga.</td>
+        </tr>
+    </table>
+
+    <button class="fechar" id="fecharModalkh">Fechar</button>
+
+</dialog>
+
+<dialog id="minhaModalir">
+
+    <h2>Irkutsk</h2>
+
+    <table>
+        <tr>
+            <th>Informação</th>
+            <th>Descrição</th>
+        </tr>
+
+        <tr>
+            <td>Clima</td>
+            <td>Continental rigoroso.</td>
+        </tr>
+
+        <tr>
+            <td>População</td>
+            <td>Cerca de 2,4 milhões de habitantes.</td>
+        </tr>
+
+        <tr>
+            <td>Altitude</td>
+            <td>Regiões montanhosas próximas ao Lago Baikal.</td>
+        </tr>
+
+        <tr>
+            <td>Vegetação</td>
+            <td>Taiga e florestas coníferas.</td>
+        </tr>
+    </table>
+
+    <button class="fechar" id="fecharModalir">Fechar</button>
+
+</dialog>
+
+<script>
+
+/* Sakha */
+
+abrirModalsk.addEventListener('click', function(e){
+    e.preventDefault();
+    minhaModalsk.showModal();
+});
+
+fecharModalsk.addEventListener('click', function(){
+    minhaModalsk.close();
+});
+
+/* Krasnoyarsk */
+
+abrirModalkr.addEventListener('click', function(e){
+    e.preventDefault();
+    minhaModalkr.showModal();
+});
+
+fecharModalkr.addEventListener('click', function(){
+    minhaModalkr.close();
+});
+
+/* Khabarovsk */
+
+abrirModalkh.addEventListener('click', function(e){
+    e.preventDefault();
+    minhaModalkh.showModal();
+});
+
+fecharModalkh.addEventListener('click', function(){
+    minhaModalkh.close();
+});
+
+/* Irkutsk */
+
+abrirModalir.addEventListener('click', function(e){
+    e.preventDefault();
+    minhaModalir.showModal();
+});
+
+fecharModalir.addEventListener('click', function(){
+    minhaModalir.close();
+});
+
+</script>
+
+</body>
+</html>

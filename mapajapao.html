@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mapa do Japão</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    background: linear-gradient(135deg,#5a0000,#a80000,#ff1e1e);
+    overflow:auto;
+}
+
+/* NAVBAR LATERAL */
+
+.sidebar{
+    width:240px;
+    height:100vh;
+    background: rgba(50,0,0,0.95);
+    backdrop-filter: blur(10px);
+    border-right: 1px solid rgba(255,255,255,0.1);
+    position:fixed;
+    left:0;
+    top:0;
+    padding:30px 20px;
+    box-shadow: 5px 0 20px rgba(0,0,0,0.4);
+}
+
+.sidebar h2{
+    color:white;
+    margin-bottom:35px;
+    text-align:center;
+    font-size:28px;
+}
+
+.sidebar ul{
+    list-style:none;
+}
+
+.sidebar ul li{
+    margin:18px 0;
+}
+
+.sidebar ul li a{
+    text-decoration:none;
+    color:white;
+    display:block;
+    padding:14px 18px;
+    border-radius:12px;
+    transition:0.3s;
+    font-size:18px;
+    background: rgba(255,255,255,0.05);
+}
+
+.sidebar ul li a:hover{
+    background: linear-gradient(90deg,#ff0000,#ff4747);
+    transform:translateX(8px);
+    box-shadow:0 0 15px rgba(255,0,0,0.5);
+}
+
+/* CONTEÚDO */
+
+.container{
+    margin-left:260px;
+    width:100%;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:40px;
+}
+
+.card{
+    width:100%;
+    max-width:1100px;
+    background: rgba(255,255,255,0.08);
+    border-radius:25px;
+    overflow:hidden;
+    display:flex;
+    box-shadow:0 20px 50px rgba(0,0,0,0.5);
+    border:1px solid rgba(255,255,255,0.08);
+}
+
+/* LADO ESQUERDO */
+
+.left{
+    width:35%;
+    background:#660000;
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    padding:30px;
+}
+
+.left h1{
+    color:white;
+    font-size:42px;
+    text-align:center;
+}
+
+/* LADO DIREITO */
+
+.right{
+    width:65%;
+    padding:40px;
+    background: linear-gradient(180deg,#ff2020,#c40000);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+.right h2{
+    color:white;
+    font-size:45px;
+    margin-bottom:30px;
+}
+
+.mapa{
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 0 25px rgba(0,0,0,0.4);
+    background:transparent;
+    padding:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+        /* espaço gigante à direita */
+    padding-left:2250px;
+}
+
+.mapa img{
+    display:block;
+    width:auto;
+    max-width:none;
+}
+
+/* MODAL */
+
+dialog{
+    border:none;
+    border-radius:20px;
+    padding:25px;
+    width:500px;
+    background: linear-gradient(180deg,#700000,#ff1f1f);
+    color:white;
+    box-shadow:0 0 40px rgba(0,0,0,0.5);
+    margin:auto;
+    text-align:center;
+}
+
+dialog::backdrop{
+    background: rgba(0,0,0,0.7);
+}
+
+dialog h2{
+    margin-bottom:20px;
+    text-align:center;
+    font-size:30px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    overflow:hidden;
+    border-radius:15px;
+}
+
+table th{
+    background:#4b0000;
+    color:white;
+    padding:12px;
+}
+
+table td{
+    padding:12px;
+    background:rgba(255,255,255,0.1);
+    color:white;
+}
+
+.fechar{
+    margin-top:20px;
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:30px;
+    background:#ffd000;
+    color:black;
+    font-weight:bold;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.fechar:hover{
+    transform:scale(1.03);
+}
+
+/* RESPONSIVO */
+
+@media(max-width:900px){
+
+    .sidebar{
+        width:100%;
+        height:auto;
+        position:relative;
+    }
+
+    .container{
+        margin-left:0;
+        padding:20px;
+    }
+
+    .card{
+        flex-direction:column;
+    }
+
+    .left,
+    .right{
+        width:100%;
+    }
+
+    .sidebar ul{
+        display:grid;
+        grid-template-columns:1fr 1fr;
+        gap:10px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<div class="sidebar">
+
+    <h2>🌎 Países</h2>
+
+    <ul>
+        <li><a href="mapabrasil.html">🇧🇷 Brasil</a></li>
+        <li><a href="mapacanada.html">🇨🇦 Canadá</a></li>
+        <li><a href="mapaeua.html">🇺🇸 EUA</a></li>
+        <li><a href="mapafrança.html">🇫🇷 França</a></li>
+        <li><a href="mapajapao.html">🇯🇵 Japão</a></li>
+        <li><a href="maparussia.html">🇷🇺 Rússia</a></li>
+    </ul>
+
+</div>
+
+<!-- CONTEÚDO -->
+
+<div class="container">
+
+    <div class="card">
+
+        <div class="left">
+            <h1>Mapa do Japão</h1>
+        </div>
+
+        <div class="right">
+
+            <h2>Mapa Climático</h2>
+
+            <div class="mapa">
+
+                <img src="mapajapao.svg" alt="Mapa do Japão" usemap="#Japao">
+
+                <map name="Japao">
+
+                    <!-- Tóquio -->
+                    <area shape="poly" 
+                    coords="362,377,378,378,379,383,363,382,362,377"
+                    href="#" 
+                    alt="Tóquio"
+                    id="abrirModaltk">
+
+                    <!-- Osaka -->
+                    <area shape="poly" 
+                    coords="273,415,275,429,282,429,281,418,276,414"
+                    href="#" 
+                    alt="Osaka"
+                    id="abrirModalos">
+
+                    <!-- Hokkaido -->
+                    <area shape="poly" 
+                    coords="403,162,416,177,428,178,428,162,448,143,454,144,457,142,468,140,474,133,461,120,461,110,465,102,461,99,453,112,427,112,388,74,382,83,380,91,386,94,388,99,387,121,384,126,382,141,380,144,357,145,365,154,351,168,350,177,359,185,360,189,355,197,359,200,365,204,366,199,368,192,380,190,381,185,374,178,362,179,362,166,369,165,376,171,379,169,385,163,388,162,401,162"
+                    href="#" 
+                    alt="Hokkaido"
+                    id="abrirModalhk">
+
+                    <!-- Aomori -->
+                    <area shape="poly" 
+                    coords="379,203,392,203,391,213,391,219,394,222,398,225,386,237,383,235,381,233,378,234,373,236,363,235,358,232,356,230,364,225,366,223,365,211,371,210,374,215,376,219,381,222,384,218,386,213,387,211,379,208"
+                    href="#" 
+                    alt="Aomori"
+                    id="abrirModalam">
+
+                </map>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- MODAL TÓQUIO -->
+
+<dialog id="minhaModaltk">
+    <h2>Tóquio</h2>
+
+    <table>
+        <tr>
+            <th>Informação</th>
+            <th>Descrição</th>
+        </tr>
+
+        <tr>
+            <td>Clima</td>
+            <td>Subtropical úmido com verões quentes.</td>
+        </tr>
+
+        <tr>
+            <td>População</td>
+            <td>14 milhões de habitantes.</td>
+        </tr>
+
+        <tr>
+            <td>Altitude</td>
+            <td>Baixa altitude próxima ao litoral.</td>
+        </tr>
+
+        <tr>
+            <td>Vegetação</td>
+            <td>Florestas temperadas e áreas urbanas.</td>
+        </tr>
+    </table>
+
+    <button class="fechar" id="fecharModaltk">Fechar</button>
+</dialog>
+
+<!-- MODAL OSAKA -->
+
+<dialog id="minhaModalos">
+    <h2>Osaka</h2>
+
+    <table>
+        <tr>
+            <th>Informação</th>
+            <th>Descrição</th>
+        </tr>
+
+        <tr>
+            <td>Clima</td>
+            <td>Temperado úmido com chuvas frequentes.</td>
+        </tr>
+
+        <tr>
+            <td>População</td>
+            <td>8 milhões de habitantes.</td>
+        </tr>
+
+        <tr>
+            <td>Altitude</td>
+            <td>Região plana próxima ao mar.</td>
+        </tr>
+
+        <tr>
+            <td>Vegetação</td>
+            <td>Parques urbanos e florestas temperadas.</td>
+        </tr>
+    </table>
+
+    <button class="fechar" id="fecharModalos">Fechar</button>
+</dialog>
+
+<!-- MODAL HOKKAIDO -->
+
+<dialog id="minhaModalhk">
+    <h2>Hokkaido</h2>
+
+    <table>
+        <tr>
+            <th>Informação</th>
+            <th>Descrição</th>
+        </tr>
+
+        <tr>
+            <td>Clima</td>
+            <td>Frio e com neve intensa no inverno.</td>
+        </tr>
+
+        <tr>
+            <td>População</td>
+            <td>5 milhões de habitantes.</td>
+        </tr>
+
+        <tr>
+            <td>Altitude</td>
+            <td>Montanhas e áreas vulcânicas.</td>
+        </tr>
+
+        <tr>
+            <td>Vegetação</td>
+            <td>Florestas boreais e campos naturais.</td>
+        </tr>
+    </table>
+
+    <button class="fechar" id="fecharModalhk">Fechar</button>
+</dialog>
+
+<!-- MODAL AOMORI -->
+
+<dialog id="minhaModalam">
+    <h2>Aomori</h2>
+
+    <table>
+        <tr>
+            <th>Informação</th>
+            <th>Descrição</th>
+        </tr>
+
+        <tr>
+            <td>Clima</td>
+            <td>Frio e úmido, com fortes nevascas no inverno.</td>
+        </tr>
+
+        <tr>
+            <td>População</td>
+            <td>1,2 milhão de habitantes.</td>
+        </tr>
+
+        <tr>
+            <td>Altitude</td>
+            <td>Região montanhosa com áreas costeiras.</td>
+        </tr>
+
+        <tr>
+            <td>Vegetação</td>
+            <td>Florestas temperadas e áreas agrícolas.</td>
+        </tr>
+    </table>
+
+    <button class="fechar" id="fecharModalam">Fechar</button>
+</dialog>
+
+<script>
+
+/* TÓQUIO */
+
+abrirModaltk.addEventListener('click', function(e){
+    e.preventDefault();
+    minhaModaltk.showModal();
+});
+
+fecharModaltk.addEventListener('click', function(){
+    minhaModaltk.close();
+});
+
+/* OSAKA */
+
+abrirModalos.addEventListener('click', function(e){
+    e.preventDefault();
+    minhaModalos.showModal();
+});
+
+fecharModalos.addEventListener('click', function(){
+    minhaModalos.close();
+});
+
+/* HOKKAIDO */
+
+abrirModalhk.addEventListener('click', function(e){
+    e.preventDefault();
+    minhaModalhk.showModal();
+});
+
+fecharModalhk.addEventListener('click', function(){
+    minhaModalhk.close();
+});
+
+/* AOMORI */
+
+abrirModalam.addEventListener('click', function(e){
+    e.preventDefault();
+    minhaModalam.showModal();
+});
+
+fecharModalam.addEventListener('click', function(){
+    minhaModalam.close();
+});
+
+</script>
+
+</body>
+</html>

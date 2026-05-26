@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mapa Climático - Brasil</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    background: linear-gradient(135deg,#5a0000,#a80000,#ff1e1e);
+    overflow:auto;
+}
+
+/* NAVBAR LATERAL */
+
+.sidebar{
+    width:240px;
+    height:100vh;
+    background: rgba(50,0,0,0.95);
+    backdrop-filter: blur(10px);
+    border-right: 1px solid rgba(255,255,255,0.1);
+    position:fixed;
+    left:0;
+    top:0;
+    padding:30px 20px;
+    box-shadow: 5px 0 20px rgba(0,0,0,0.4);
+}
+
+.sidebar h2{
+    color:white;
+    margin-bottom:35px;
+    text-align:center;
+    font-size:28px;
+}
+
+.sidebar ul{
+    list-style:none;
+}
+
+.sidebar ul li{
+    margin:18px 0;
+}
+
+.sidebar ul li a{
+    text-decoration:none;
+    color:white;
+    display:block;
+    padding:14px 18px;
+    border-radius:12px;
+    transition:0.3s;
+    font-size:18px;
+    background: rgba(255,255,255,0.05);
+}
+
+.sidebar ul li a:hover{
+    background: linear-gradient(90deg,#ff0000,#ff4747);
+    transform:translateX(8px);
+    box-shadow:0 0 15px rgba(255,0,0,0.5);
+}
+
+/* CONTEÚDO */
+
+.container{
+    margin-left:260px;
+    width:100%;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:40px;
+}
+
+.card{
+    width:100%;
+    max-width:1100px;
+    background: rgba(255,255,255,0.08);
+    border-radius:25px;
+    overflow:hidden;
+    display:flex;
+    box-shadow:0 20px 50px rgba(0,0,0,0.5);
+    border:1px solid rgba(255,255,255,0.08);
+}
+
+/* LADO ESQUERDO */
+
+.left{
+    width:35%;
+    background:#660000;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:30px;
+}
+
+.left h1{
+    color:white;
+    font-size:42px;
+    text-align:center;
+}
+
+/* LADO DIREITO */
+
+.right{
+    width:65%;
+    padding:40px;
+    background: linear-gradient(180deg,#ff2020,#c40000);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+.right h2{
+    color:white;
+    font-size:45px;
+    margin-bottom:30px;
+}
+
+.mapa{
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 0 25px rgba(0,0,0,0.4);
+    background:white;
+    padding:10px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.mapa img{
+    display:block;
+
+    /* TAMANHO ORIGINAL */
+    width:auto;
+    max-width:none;
+}
+
+/* MODAL */
+
+dialog{
+    border:none;
+    border-radius:20px;
+    padding:25px;
+    width:500px;
+    background: linear-gradient(180deg,#700000,#ff1f1f);
+    color:white;
+    box-shadow:0 0 40px rgba(0,0,0,0.5);
+
+    margin:auto;
+    text-align:center;
+}
+
+dialog::backdrop{
+    background: rgba(0,0,0,0.7);
+}
+
+dialog h2{
+    margin-bottom:20px;
+    text-align:center;
+    font-size:30px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    overflow:hidden;
+    border-radius:15px;
+}
+
+table th{
+    background:#4b0000;
+    color:white;
+    padding:12px;
+}
+
+table td{
+    padding:12px;
+    background:rgba(255,255,255,0.1);
+    color:white;
+}
+
+.fechar{
+    margin-top:20px;
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:30px;
+    background:#ffd000;
+    color:black;
+    font-weight:bold;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.fechar:hover{
+    transform:scale(1.03);
+}
+
+/* RESPONSIVO */
+
+@media(max-width:900px){
+
+    .sidebar{
+        width:100%;
+        height:auto;
+        position:relative;
+    }
+
+    .container{
+        margin-left:0;
+        padding:20px;
+    }
+
+    .card{
+        flex-direction:column;
+    }
+
+    .left,
+    .right{
+        width:100%;
+    }
+
+    .sidebar ul{
+        display:grid;
+        grid-template-columns:1fr 1fr;
+        gap:10px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<div class="sidebar">
+
+    <h2>🌎 Países</h2>
+
+    <ul>
+        <li><a href="mapabrasil.html">🇧🇷 Brasil</a></li>
+        <li><a href="mapacanada.html">🇨🇦 Canadá</a></li>
+        <li><a href="mapaeua.html">🇺🇸 EUA</a></li>
+        <li><a href="mapafrança.html">🇫🇷 França</a></li>
+        <li><a href="mapajapao.html">🇯🇵 Japão</a></li>
+        <li><a href="maparussia.html">🇷🇺 Rússia</a></li>
+    </ul>
+
+</div>
+
+<!-- CONTEÚDO -->
+
+<div class="container">
+
+    <div class="card">
+
+        <div class="left">
+            <h1>Mapa do Brasil</h1>
+        </div>
+
+        <div class="right">
+
+            <h2>Mapa Climático</h2>
+
+            <div class="mapa">
+
+                <img src="brasilmapa.svg" alt="Mapa do Brasil" usemap="#Brasil">
+
+                <map name="Brasil">
+
+                    <area shape="poly" coords="435,536,446,540,459,541,467,544,468,557,473,566,480,576,485,574,488,579,494,583,516,567,536,555,541,555,553,544,558,540,556,536,551,534,540,537,536,543,528,542,521,533,516,523,519,517,515,512,510,503,508,494,506,490,485,491,478,494,464,488,449,488,443,491,433,503,430,512,424,521,416,531,411,533,413,536,419,536,426,534,435,536"
+                    href="#"
+                    alt="São Paulo"
+                    id="abrirModalsp">
+
+                    <area shape="poly" coords="512,503,516,513,521,513,524,517,522,526,522,532,525,536,532,540,538,536,549,534,560,529,572,527,583,525,598,519,599,509,603,502,606,499,606,494,610,491,618,484,621,479,622,473,618,466,620,464,619,459,620,454,625,451,632,449,635,447,631,441,628,436,632,429,638,422,641,417,634,411,625,410,617,410,615,409,608,399,602,399,590,394,582,390,576,392,571,390,569,384,558,384,550,391,539,396,534,400,527,399,528,395,523,393,521,397,516,398,518,410,511,414,509,425,513,433,507,439,509,445,507,453,499,457,482,458,472,461,460,462,453,468,450,474,443,481,444,487,449,484,454,484,462,485,468,485,473,488,477,492,485,491,494,489,503,487,508,487,511,494,513,499,513,503"
+                    href="#"
+                    alt="Minas Gerais"
+                    id="abrirModalmg">
+
+                    <area shape="poly" coords="122,283,160,301,159,306,154,309,146,313,137,317,137,320,130,324,123,322,109,321,97,322,92,320,93,293,79,302,67,302,62,296,49,290,51,285,44,276,36,262,34,257,38,253,56,259,77,265,93,269,110,276,122,283"
+                    href="#"
+                    alt="Acre"
+                    id="abrirModalac">
+
+                    <area shape="poly" coords="565,530,579,527,585,527,595,522,600,519,603,507,606,504,610,511,620,512,621,525,612,529,604,536,603,542,586,542,586,538,581,537,581,542,570,542,565,536,559,535,555,532,565,529"
+                    href="#"
+                    alt="Rio de Janeiro"
+                    id="abrirModalrj">
+
+                </map>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- MODAIS -->
+
+<dialog id="minhaModalsp">
+    <h2>São Paulo</h2>
+
+    <table>
+        <tr>
+            <th>Informação</th>
+            <th>Descrição</th>
+        </tr>
+
+        <tr>
+            <td>Clima</td>
+            <td>Tropical de Altitude no interior e Tropical Atlântico no litoral.</td>
+        </tr>
+
+        <tr>
+            <td>População</td>
+            <td>46 milhões de habitantes.</td>
+        </tr>
+
+        <tr>
+            <td>Vegetação</td>
+            <td>Mata Atlântica e Cerrado.</td>
+        </tr>
+    </table>
+
+    <button class="fechar" id="fecharModalsp">Fechar</button>
+</dialog>
+
+<dialog id="minhaModalmg">
+    <h2>Minas Gerais</h2>
+
+    <table>
+        <tr>
+            <th>Informação</th>
+            <th>Descrição</th>
+        </tr>
+
+        <tr>
+            <td>Clima</td>
+            <td>Tropical e Semiárido no norte.</td>
+        </tr>
+
+        <tr>
+            <td>População</td>
+            <td>21,4 milhões de habitantes.</td>
+        </tr>
+
+        <tr>
+            <td>Vegetação</td>
+            <td>Cerrado e Mata Atlântica.</td>
+        </tr>
+    </table>
+
+    <button class="fechar" id="fecharModalmg">Fechar</button>
+</dialog>
+
+<dialog id="minhaModalac">
+    <h2>Acre</h2>
+
+    <table>
+        <tr>
+            <th>Informação</th>
+            <th>Descrição</th>
+        </tr>
+
+        <tr>
+            <td>Clima</td>
+            <td>Equatorial úmido.</td>
+        </tr>
+
+        <tr>
+            <td>População</td>
+            <td>884 mil habitantes.</td>
+        </tr>
+
+        <tr>
+            <td>Vegetação</td>
+            <td>Floresta Amazônica.</td>
+        </tr>
+    </table>
+
+    <button class="fechar" id="fecharModalac">Fechar</button>
+</dialog>
+
+<dialog id="minhaModalrj">
+    <h2>Rio de Janeiro</h2>
+
+    <table>
+        <tr>
+            <th>Informação</th>
+            <th>Descrição</th>
+        </tr>
+
+        <tr>
+            <td>Clima</td>
+            <td>Tropical úmido.</td>
+        </tr>
+
+        <tr>
+            <td>População</td>
+            <td>16 milhões de habitantes.</td>
+        </tr>
+
+        <tr>
+            <td>Vegetação</td>
+            <td>Mata Atlântica.</td>
+        </tr>
+    </table>
+
+    <button class="fechar" id="fecharModalrj">Fechar</button>
+</dialog>
+
+<script>
+
+/* SP */
+
+abrirModalsp.addEventListener('click', function(e){
+    e.preventDefault();
+    minhaModalsp.showModal();
+});
+
+fecharModalsp.addEventListener('click', function(){
+    minhaModalsp.close();
+});
+
+/* MG */
+
+abrirModalmg.addEventListener('click', function(e){
+    e.preventDefault();
+    minhaModalmg.showModal();
+});
+
+fecharModalmg.addEventListener('click', function(){
+    minhaModalmg.close();
+});
+
+/* AC */
+
+abrirModalac.addEventListener('click', function(e){
+    e.preventDefault();
+    minhaModalac.showModal();
+});
+
+fecharModalac.addEventListener('click', function(){
+    minhaModalac.close();
+});
+
+/* RJ */
+
+abrirModalrj.addEventListener('click', function(e){
+    e.preventDefault();
+    minhaModalrj.showModal();
+});
+
+fecharModalrj.addEventListener('click', function(){
+    minhaModalrj.close();
+});
+
+</script>
+
+</body>
+</html>

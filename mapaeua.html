@@ -1,0 +1,486 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mapa Climático - EUA</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background: linear-gradient(135deg,#5a0000,#a80000,#ff1e1e);
+    overflow:auto;
+}
+
+
+/* NAVBAR */
+
+.sidebar{
+    width:240px;
+    height:100vh;
+    background: rgba(50,0,0,0.95);
+    backdrop-filter: blur(10px);
+    border-right: 1px solid rgba(255,255,255,0.1);
+    position:fixed;
+    left:0;
+    top:0;
+    padding:30px 20px;
+    box-shadow: 5px 0 20px rgba(0,0,0,0.4);
+}
+
+.sidebar h2{
+    color:white;
+    margin-bottom:35px;
+    text-align:center;
+    font-size:28px;
+}
+
+.sidebar ul{
+    list-style:none;
+}
+
+.sidebar ul li{
+    margin:18px 0;
+}
+
+.sidebar ul li a{
+    text-decoration:none;
+    color:white;
+    display:block;
+    padding:14px 18px;
+    border-radius:12px;
+    transition:0.3s;
+    font-size:18px;
+    background: rgba(255,255,255,0.05);
+}
+
+.sidebar ul li a:hover{
+    background: linear-gradient(90deg,#ff0000,#ff4747);
+    transform:translateX(8px);
+    box-shadow:0 0 15px rgba(255,0,0,0.5);
+}
+
+/* CONTEÚDO */
+
+.container{
+    margin-left:240px;
+    min-height:100vh;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    padding:40px;
+}
+
+.container h1{
+    color:white;
+    font-size:45px;
+    margin-bottom:10px;
+    text-align:center;
+}
+
+.container h2{
+    color:white;
+    font-size:30px;
+    margin-bottom:30px;
+    text-align:center;
+}
+
+/* MAPA */
+
+.mapa{
+    display:flex;
+    justify-content:flex-start; /* deixa começar pela esquerda */
+    align-items:center;
+
+    width:100%;
+    overflow:auto;
+
+    /* espaço gigante à direita */
+    padding-left:2200px;
+
+}
+
+/* NÃO ALTERA O TAMANHO ORIGINAL */
+
+.mapa img{
+    display:block;
+    width:auto;
+    max-width:none;
+    height:auto;
+}
+
+/* MODAIS */
+
+dialog{
+    border:none;
+    border-radius:20px;
+    padding:25px;
+    width:500px;
+    background: linear-gradient(180deg,#700000,#ff1f1f);
+    color:white;
+    box-shadow:0 0 40px rgba(0,0,0,0.5);
+
+    margin:auto;
+    text-align:center;
+}
+dialog::backdrop{
+    background: rgba(0,0,0,0.7);
+}
+
+dialog h2{
+    margin-bottom:20px;
+    text-align:center;
+    font-size:30px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    overflow:hidden;
+    border-radius:15px;
+}
+
+table th{
+    background:#081b33;
+    color:white;
+    padding:12px;
+}
+
+table th{
+    background:#4b0000;
+    color:white;
+    padding:12px;
+}
+
+.fechar{
+    margin-top:20px;
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:30px;
+    background:#ffd000;
+    color:black;
+    font-weight:bold;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.fechar:hover{
+    transform:scale(1.03);
+}
+
+/* RESPONSIVO */
+
+@media(max-width:900px){
+
+    .sidebar{
+        width:100%;
+        height:auto;
+        position:relative;
+    }
+
+    .container{
+        margin-left:0;
+        padding:20px;
+    }
+
+    .sidebar ul{
+        display:grid;
+        grid-template-columns:1fr 1fr;
+        gap:10px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<div class="sidebar">
+
+    <h2>🌎 Países</h2>
+
+    <ul>
+        <li><a href="mapabrasil.html">🇧🇷 Brasil</a></li>
+        <li><a href="mapacanada.html">🇨🇦 Canadá</a></li>
+        <li><a href="mapaeua.html">🇺🇸 EUA</a></li>
+        <li><a href="mapafrança.html">🇫🇷 França</a></li>
+        <li><a href="mapajapao.html">🇯🇵 Japão</a></li>
+        <li><a href="maparussia.html">🇷🇺 Rússia</a></li>
+    </ul>
+
+</div>
+
+<!-- CONTEÚDO -->
+
+<div class="container">
+
+    <div class="card">
+
+        <div class="left">
+            <h1>Mapa dos EUA</h1>
+        </div>
+
+        <div class="right">
+
+            <h2>Mapa Climático</h2>
+
+            <div class="mapa">
+
+                <img 
+                src="mapaeua.svg" 
+                alt="Mapa dos Estados Unidos" 
+                usemap="#EUA"
+                id="mapaEUA">
+
+                <map name="EUA">
+
+                    <!-- Califórnia -->
+                    <area shape="poly" 
+                    coords="113,181,172,197,161,242,156,260,227,369,216,391,218,399,169,398,170,382,166,372,154,367,156,362,142,353,123,343,125,330,117,316,111,298,106,279,113,271,115,267,109,266,107,262,103,258,107,254,107,250,98,243,100,231,104,217,100,207,108,200,111,189,111,180"
+                    href="javascript:void(0)"
+                    alt="Califórnia"
+                    id="abrirModalca">
+
+                    <!-- Texas -->
+                    <area shape="poly" 
+                    coords="417,356,464,361,460,399,475,402,480,407,495,410,500,416,513,415,513,412,545,416,552,421,560,422,560,446,564,455,571,471,568,479,569,492,566,498,557,500,553,503,551,498,547,498,544,501,548,506,549,511,528,517,511,532,503,533,501,533,499,536,503,538,503,547,500,546,497,548,504,569,504,573,499,572,490,569,481,568,472,562,469,549,466,538,458,534,453,520,447,513,443,503,437,496,415,489,408,493,406,499,405,504,401,506,390,499,378,489,373,470,349,443,349,440,408,445,416,356"
+                    href="javascript:void(0)"
+                    alt="Texas"
+                    id="abrirModaltx">
+
+                    <!-- Flórida -->
+                    <area shape="poly" 
+                    coords="677,470,714,467,718,471,766,469,767,472,770,471,771,464,779,465,781,472,783,481,796,503,794,506,793,506,792,506,796,514,800,520,804,520,810,536,808,538,809,540,812,541,812,557,808,560,807,565,808,570,809,572,800,579,796,576,795,563,790,562,783,557,784,550,781,550,779,554,775,552,773,548,779,548,778,541,771,542,768,542,764,535,769,531,769,523,765,523,764,528,760,526,761,516,764,511,760,499,752,499,752,494,746,489,740,487,740,483,730,482,730,487,725,489,724,492,722,493,718,491,712,492,712,489,702,480,696,480,696,477,690,476,690,483,681,483,680,481,675,483,674,471"
+                    href="javascript:void(0)"
+                    alt="Flórida"
+                    id="abrirModalfl">
+
+                    <!-- Nova York -->
+                    <area shape="poly" 
+                    coords="783,235,816,227,842,222,850,235,866,237,870,234,867,220,866,210,865,196,859,184,855,178,855,160,844,159,835,159,830,165,818,181,816,190,821,196,805,207,797,205,782,206,779,212,784,214,784,222,776,228,774,234,785,235"
+                    href="javascript:void(0)"
+                    alt="Nova York"
+                    id="abrirModalny">
+
+                </map>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- MODAL CALIFÓRNIA -->
+
+<dialog id="minhaModalca">
+
+    <h2>Califórnia</h2>
+
+    <table>
+
+        <tr>
+            <th>Informação</th>
+            <th>Descrição</th>
+        </tr>
+
+        <tr>
+            <td>Clima</td>
+            <td>Mediterrâneo e desértico.</td>
+        </tr>
+
+        <tr>
+            <td>População</td>
+            <td>39 milhões de habitantes.</td>
+        </tr>
+
+        <tr>
+            <td>Vegetação</td>
+            <td>Florestas, desertos e áreas costeiras.</td>
+        </tr>
+
+    </table>
+
+    <button class="fechar" id="fecharModalca">Fechar</button>
+
+</dialog>
+
+<!-- MODAL TEXAS -->
+
+<dialog id="minhaModaltx">
+
+    <h2>Texas</h2>
+
+    <table>
+
+        <tr>
+            <th>Informação</th>
+            <th>Descrição</th>
+        </tr>
+
+        <tr>
+            <td>Clima</td>
+            <td>Quente e semiárido.</td>
+        </tr>
+
+        <tr>
+            <td>População</td>
+            <td>30 milhões de habitantes.</td>
+        </tr>
+
+        <tr>
+            <td>Vegetação</td>
+            <td>Pradarias, desertos e florestas.</td>
+        </tr>
+
+    </table>
+
+    <button class="fechar" id="fecharModaltx">Fechar</button>
+
+</dialog>
+
+<!-- MODAL FLÓRIDA -->
+
+<dialog id="minhaModalfl">
+
+    <h2>Flórida</h2>
+
+    <table>
+
+        <tr>
+            <th>Informação</th>
+            <th>Descrição</th>
+        </tr>
+
+        <tr>
+            <td>Clima</td>
+            <td>Tropical e subtropical.</td>
+        </tr>
+
+        <tr>
+            <td>População</td>
+            <td>22 milhões de habitantes.</td>
+        </tr>
+
+        <tr>
+            <td>Vegetação</td>
+            <td>Pântanos e manguezais.</td>
+        </tr>
+
+    </table>
+
+    <button class="fechar" id="fecharModalfl">Fechar</button>
+
+</dialog>
+
+<!-- MODAL NOVA YORK -->
+
+<dialog id="minhaModalny">
+
+    <h2>Nova York</h2>
+
+    <table>
+
+        <tr>
+            <th>Informação</th>
+            <th>Descrição</th>
+        </tr>
+
+        <tr>
+            <td>Clima</td>
+            <td>Temperado continental.</td>
+        </tr>
+
+        <tr>
+            <td>População</td>
+            <td>19 milhões de habitantes.</td>
+        </tr>
+
+        <tr>
+            <td>Vegetação</td>
+            <td>Florestas temperadas e parques.</td>
+        </tr>
+
+    </table>
+
+    <button class="fechar" id="fecharModalny">Fechar</button>
+
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/image-map-resizer@1.0.10/js/imageMapResizer.min.js"></script>
+
+<script>
+
+window.onload = function(){
+
+    imageMapResize();
+
+};
+
+/* CALIFÓRNIA */
+
+abrirModalca.addEventListener('click', function(e){
+    e.preventDefault();
+    minhaModalca.showModal();
+});
+
+fecharModalca.addEventListener('click', function(){
+    minhaModalca.close();
+});
+
+/* TEXAS */
+
+abrirModaltx.addEventListener('click', function(e){
+    e.preventDefault();
+    minhaModaltx.showModal();
+});
+
+fecharModaltx.addEventListener('click', function(){
+    minhaModaltx.close();
+});
+
+/* FLÓRIDA */
+
+abrirModalfl.addEventListener('click', function(e){
+    e.preventDefault();
+    minhaModalfl.showModal();
+});
+
+fecharModalfl.addEventListener('click', function(){
+    minhaModalfl.close();
+});
+
+/* NOVA YORK */
+
+abrirModalny.addEventListener('click', function(e){
+    e.preventDefault();
+    minhaModalny.showModal();
+});
+
+fecharModalny.addEventListener('click', function(){
+    minhaModalny.close();
+});
+
+</script>
+
+</body>
+</html>
+```
